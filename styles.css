@@ -53,7 +53,7 @@ a{color:inherit}
 .nav-links{display:flex;justify-content:center;gap:24px}
 .nav-links a,.nav-cta,.social-row a,footer a{color:var(--muted);text-decoration:none;font-size:.94rem}
 .nav-links a:hover,.nav-cta:hover,.social-row a:hover,footer a:hover{color:var(--text)}
-.nav-cta{padding:10px 16px;border:1px solid var(--line);border-radius:999px}
+.nav-cta{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);color:var(--text);font-family:inherit}
 .menu-toggle{display:none}
 .hero{
   max-width:var(--max);margin:auto;min-height:88vh;padding:92px 24px 72px;
@@ -146,7 +146,7 @@ footer{max-width:var(--max);margin:auto;padding:30px 24px 42px;border-top:1px so
   .nav-links{display:none;position:absolute;top:72px;left:16px;right:16px;padding:18px;flex-direction:column;background:#0b1823;border:1px solid var(--line);border-radius:18px}
   .nav-links.open{display:flex}
   .menu-toggle{display:block;justify-self:center;background:transparent;color:var(--muted);border:0}
-  .hero{grid-template-columns:1fr;padding-top:70px}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:70px}
   .hero-visual{max-width:620px}
   .card-one{left:10px}.card-two{right:10px}
   .metrics{grid-template-columns:repeat(2,1fr)}
@@ -156,7 +156,7 @@ footer{max-width:var(--max);margin:auto;padding:30px 24px 42px;border-top:1px so
 @media(max-width:680px){
   .site-header{grid-template-columns:auto auto auto}
   .nav-cta{font-size:.82rem}
-  h1{font-size:clamp(3.7rem,20vw,6.4rem)}
+  h1{font-size:clamp(2.5rem,16vw,6.4rem)}
   .hero{gap:50px}
   .metrics,.skill-grid,.project-grid,.education-grid{grid-template-columns:1fr}
   .timeline-item{grid-template-columns:1fr}
@@ -206,7 +206,19 @@ html.light{
 html.light body{background:radial-gradient(circle at 20% -10%,rgba(70,157,255,.13),transparent 28%),#edf4f7}
 html.light .site-header{background:rgba(237,244,247,.8)}
 html.light .modal-card,html.light .recruiter-panel{background:#f7fbfd}
-html.light .lab-terminal{background:#101820}
+html.light .lab-terminal{
+  --text:#f5f9fc;--muted:#9fb2bf;--line:rgba(153,203,230,.16);--accent:#63d7ff;
+  background:#101820;color:var(--text)
+}
+html.light .brand,html.light .footer-brand{color:#fff}
+html.light .btn.primary{background:linear-gradient(135deg,#63d7ff,#81ecff)}
+html.light .status-pill{background:rgba(12,122,75,.08);border-color:rgba(12,122,75,.25);color:#0b5f3c}
+html.light .status-pill span{background:#0c7a4b;box-shadow:none}
+html.light .tag-row span,html.light .project-footer span{background:rgba(0,121,168,.08);border-color:rgba(0,121,168,.22);color:#075a7a}
+html.light .project-card{background:linear-gradient(145deg,#fff,#f3f8fb)}
+html.light .project-card.featured{background:radial-gradient(circle at 80% 0,rgba(0,121,168,.12),transparent 35%),linear-gradient(145deg,#fff,#f3f8fb)}
+html.light .journey-step span{background:#fff}
+@media(max-width:960px){html.light .nav-links{background:#fff}}
 html.light h1 span{-webkit-text-stroke:1px rgba(10,23,34,.42)}
 @media(max-width:960px){
   .journey-track{grid-template-columns:1fr 1fr}
