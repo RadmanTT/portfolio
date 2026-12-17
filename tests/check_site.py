@@ -38,8 +38,12 @@ class Page(HTMLParser):
 
 errors = []
 for path in ROOT.glob("*.html"):
+    source = path.read_text(encoding="utf-8")
+    # Search Console verification is a plain-text token, not an HTML page.
+    if re.fullmatch(r"google[0-9a-f]+\.html", path.name) and source.strip() == "google-site-verification: " + path.name:
+        continue
     p = Page()
-    p.feed(path.read_text(encoding="utf-8"))
+    p.feed(source)
     if "default-src 'none'" not in p.csp or "'unsafe-inline'" in p.csp:
         p.errors.append("Missing strict default-deny CSP")
     for link in p.links:
