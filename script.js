@@ -270,7 +270,7 @@ document.querySelectorAll(".investigation-toggle").forEach(button => {
 (() => {
   const root=document.documentElement, reduce=matchMedia("(prefers-reduced-motion: reduce)");
   const motion=document.querySelector(".motion-toggle"), canvas=document.querySelector(".obsidian-orb");
-  let paused=reduce.matches;
+  let paused=false;
   try{paused=paused||localStorage.getItem("obsidian-motion")==="paused";}catch(_){}
   const ctx=canvas?.getContext("2d");
   let w=0,h=0,raf=0,visible=true,t=0,last=0,px=0,py=0,tx=0,ty=0;
@@ -305,7 +305,7 @@ document.querySelectorAll(".investigation-toggle").forEach(button => {
   }
   function frame(now){raf=0;if(paused||!visible||document.hidden||reduce.matches)return;t+=Math.min(.05,(now-last)/1000);last=now;px+=(tx-px)*.045;py+=(ty-py)*.045;draw();raf=requestAnimationFrame(frame);}
   function sync(){if(!paused&&visible&&!document.hidden&&!reduce.matches&&ctx){if(!raf){last=performance.now();raf=requestAnimationFrame(frame);}}else if(raf){cancelAnimationFrame(raf);raf=0;} }
-  function resize(){if(!canvas||!ctx)return;const b=canvas.getBoundingClientRect();w=b.width;h=b.height;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw();}
+  function resize(){if(!canvas||!ctx)return;const b=canvas.getBoundingClientRect();w=b.width;h=b.height;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,w<700?1:1.5);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw();}
   function apply(){root.classList.toggle("motion-paused",paused||reduce.matches);motion?.setAttribute("aria-pressed",String(paused||reduce.matches));if(motion){motion.textContent=paused||reduce.matches?"Play FX":"Pause FX";motion.setAttribute("aria-label",paused||reduce.matches?"Resume visual motion":"Pause visual motion");motion.disabled=reduce.matches;}sync();}
   motion?.addEventListener("click",()=>{paused=!paused;try{localStorage.setItem("obsidian-motion",paused?"paused":"playing");}catch(_){}apply();});
   reduce.addEventListener?.("change",apply);

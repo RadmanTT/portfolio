@@ -1,0 +1,2 @@
+const {defineConfig}=require('@playwright/test');
+module.exports=defineConfig({testDir:'./tests',testMatch:'responsive.spec.cjs',timeout:45000,workers:2,use:{headless:true},projects:[{name:'chromium',use:{browserName:'chromium'}},{name:'firefox',use:{browserName:'firefox'}},{name:'webkit',use:{browserName:'webkit'}}],webServer:{command:'python -m http.server 8080 --bind 127.0.0.1',url:'http://127.0.0.1:8080',timeout:15000}});

@@ -6,7 +6,10 @@ permissions:
   contents: read
 jobs:
   static-checks:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -15,4 +18,18 @@ jobs:
           node --check script.js
           node --check analytics.js
       - name: Check local links, accessibility references and CSP
-        run: python3 tests/check_site.py
+        run: python tests/check_site.py
+  browser-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser test dependency
+        run: npm install --no-save --no-package-lock @playwright/test@1.58.2
+      - name: Install browser engines
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Run responsive and interaction tests
+        run: npx playwright test
