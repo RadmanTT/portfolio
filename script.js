@@ -206,3 +206,62 @@ document.querySelectorAll(".investigation-toggle").forEach(button => {
     details.hidden = expanded;
   });
 });
+
+/* V7: decorative local canvas, scroll progress and section navigation. */
+(() => {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const canvas = document.querySelector(".cyber-network");
+  const progress = document.querySelector(".cyber-progress");
+  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const sections = links.map(a => document.getElementById(a.hash.slice(1))).filter(Boolean);
+  let queued = false;
+  function updateScroll(){
+    queued = false;
+    const range = document.documentElement.scrollHeight - innerHeight;
+    if(progress) progress.style.transform = "scaleX(" + (range > 0 ? Math.min(1,Math.max(0,scrollY/range)) : 0) + ")";
+    let active = "";
+    for(const section of sections) if(section.getBoundingClientRect().top <= 150) active = section.id;
+    links.forEach(a => {if(a.hash === "#" + active) a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+  }
+  addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(updateScroll);}}, {passive:true});
+  addEventListener("resize",updateScroll);updateScroll();
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches && !reduced.matches){
+    document.querySelectorAll(".investigation-card,.skill-card,.project-card,.metrics article,.education-card").forEach(card=>{
+      card.classList.add("cyber-card");
+      card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect();card.style.setProperty("--mx",(e.clientX-r.left)+"px");card.style.setProperty("--my",(e.clientY-r.top)+"px");},{passive:true});
+    });
+  }
+  if(!canvas || reduced.matches) return;
+  const ctx=canvas.getContext("2d");if(!ctx)return;
+  let w=0,h=0,nodes=[],raf=0,visible=true,previous=0;
+  const pointer={x:-1000,y:-1000};
+  function resize(){
+    const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
+    w=rect.width;h=rect.height;const d=Math.min(devicePixelRatio||1,1.5);
+    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
+    nodes=Array.from({length:w<700?24:48},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}));
+  }
+  function frame(now){
+    raf=0;if(!visible||document.hidden||reduced.matches)return;
+    const dt=Math.min(2,(now-previous)/16.67||1);previous=now;
+    ctx.clearRect(0,0,w,h);
+    for(let i=0;i<nodes.length;i++){
+      const p=nodes[i];p.x+=p.vx*dt;p.y+=p.vy*dt;
+      if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+      for(let j=i+1;j<nodes.length;j++){
+        const q=nodes[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<145){ctx.strokeStyle="rgba(99,215,255,"+(.25*(1-d/145))+")";ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+      }
+      const d=Math.hypot(p.x-pointer.x,p.y-pointer.y);
+      if(d<170){ctx.strokeStyle="rgba(127,140,255,"+(.55*(1-d/170))+")";ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(pointer.x,pointer.y);ctx.stroke();}
+      ctx.fillStyle="rgba(99,215,255,.65)";ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,Math.PI*2);ctx.fill();
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function sync(){if(visible&&!document.hidden&&!reduced.matches){if(!raf){previous=performance.now();raf=requestAnimationFrame(frame);}}else if(raf){cancelAnimationFrame(raf);raf=0;}}
+  canvas.parentElement.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;},{passive:true});
+  canvas.parentElement.addEventListener("pointerleave",()=>{pointer.x=pointer.y=-1000;});
+  if("ResizeObserver" in window)new ResizeObserver(resize).observe(canvas);else addEventListener("resize",resize);
+  if("IntersectionObserver" in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();}).observe(canvas);
+  document.addEventListener("visibilitychange",sync);reduced.addEventListener?.("change",()=>{resize();sync();});resize();sync();
+})();
