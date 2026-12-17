@@ -358,7 +358,7 @@ body.overlay-open{overflow:hidden}
 @media(max-width:380px){.site-header{gap:6px;padding-inline:10px}.header-actions{gap:4px}.nav-cta{padding-inline:8px}.hero h1{font-size:clamp(2rem,12vw,3rem)}.modal-card{padding:24px 18px}.investigation-card{padding:18px}}
 @media(prefers-reduced-motion:reduce){.js-reveal .reveal{opacity:1;transform:none}}
 
-/* V7 — cinematic cyber interface; no external dependencies */
+/* V7 — legacy interaction styles */
 .hero{position:relative;isolation:isolate;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,5vw,78px)}
 .cyber-network{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.65;mask-image:linear-gradient(black 70%,transparent)}
 .hero h1{font-size:clamp(3.2rem,7.4vw,7.5rem)}
@@ -390,3 +390,110 @@ html.light .cyber-network{opacity:.22}
 @media(max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.hero h1{font-size:clamp(2.5rem,13vw,5rem)}.metrics{grid-template-columns:1fr}.cyber-network{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.cyber-network,.cyber-progress,.portrait-shell::before{display:none}.cyber-card:hover{translate:none}.hero h1 span{animation:none!important}}
+
+/* PROJECT OBSIDIAN — V8 / cinematic editorial system */
+:root{--bg:#050610;--bg-soft:#0a0d1d;--panel:#101426;--panel-strong:#101425;--text:#f2f2fa;--muted:#b2b9d0;--line:rgba(168,177,240,.21);--accent:#86dfff;--accent-2:#a39aff;--max:1440px;--radius:12px}
+body.obsidian{background:#050610;isolation:isolate}
+.obsidian::before{background-size:80px 80px;opacity:.38;mask-image:radial-gradient(ellipse at center,black,transparent 86%);z-index:-1}
+.obsidian .ambient{display:none}
+.obsidian-atmosphere{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 12% 10%,#141b46 0,transparent 54%),radial-gradient(ellipse at 90% 85%,#24143c 0,transparent 56%),#050610}
+.obsidian-atmosphere i{position:absolute;width:90vmax;height:45vmax;left:-25vmax;top:7%;border-radius:50%;background:radial-gradient(ellipse,#443ad860,transparent 65%);filter:blur(54px);animation:obsidian-drift 24s ease-in-out infinite alternate;will-change:transform}
+.obsidian-atmosphere i:nth-child(2){left:35%;top:45%;background:radial-gradient(ellipse,#1263c45c,transparent 66%);animation-duration:31s;animation-direction:alternate-reverse}
+.obsidian-atmosphere i:nth-child(3){left:20%;top:-22%;background:radial-gradient(ellipse,#a040b348,transparent 66%);animation-duration:38s}
+@keyframes obsidian-drift{0%{transform:translate3d(-6%,0,0) rotate(-12deg) scale(1)}100%{transform:translate3d(28%,23%,0) rotate(18deg) scale(1.25)}}
+.obsidian .site-header{top:12px;margin:12px auto 0;width:calc(100% - 32px);max-width:1440px;padding:10px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(8,10,24,.84);box-shadow:0 10px 50px #0005;backdrop-filter:blur(18px);gap:14px}
+.obsidian .brand,.obsidian .footer-brand{border-radius:8px;background:linear-gradient(145deg,#e8e8ff,#8de3ff 55%,#a89cff);color:#080c20;box-shadow:0 0 25px #8995ff35}
+.obsidian .nav-links a{font-size:.78rem;letter-spacing:.02em}
+.obsidian .nav-links{gap:12px}
+.motion-toggle{font:600 .72rem Inter,system-ui,sans-serif;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 9px;cursor:pointer;white-space:nowrap}
+.obsidian .hero{min-height:calc(100svh - 100px);padding:clamp(65px,9vw,130px) clamp(22px,5vw,78px) 55px;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:clamp(26px,5vw,90px);align-items:center;overflow:hidden;isolation:isolate}
+.hero-stage{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;mask-image:linear-gradient(#000 85%,transparent)}
+.obsidian-orb{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.orb-halo{position:absolute;width:70%;aspect-ratio:1;right:-5%;top:-15%;border-radius:50%;background:radial-gradient(circle,transparent 28%,#7054ff19 48%,transparent 68%);animation:obsidian-drift 20s alternate infinite}
+.edition-label,.portrait-label,.scroll-cue,.signal-pipeline{font:600 .68rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.15em;color:var(--muted)}
+.edition-label{margin:0 0 30px;color:var(--accent)}
+.obsidian .status-pill{border-radius:5px;font-size:.75rem}
+.obsidian .hero h1{font-size:clamp(3rem,8.1vw,8.8rem);letter-spacing:-.085em;line-height:.9;margin:22px 0 30px;overflow-wrap:normal}
+html:not(.light) .obsidian .hero h1 span{background:linear-gradient(115deg,#fbfaff 8%,#ab9dff 38%,#83ecff 66%,#e8e8ff 92%);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-stroke:0;color:transparent;animation:cyber-shimmer 14s linear infinite}
+.obsidian .hero-lead{font-size:clamp(1rem,1.5vw,1.25rem);max-width:650px;color:var(--muted)}
+.obsidian .btn{border-radius:8px;padding:14px 21px;min-height:48px}
+.obsidian .btn.primary{background:linear-gradient(112deg,#d7d9ff,#94e8ff);color:#101226;box-shadow:0 0 42px #8eabff40}
+.obsidian .btn.secondary{background:#14182d99;border-color:var(--line)}
+.obsidian .hero-visual{align-self:center;max-width:390px;justify-self:end;width:100%}
+.portrait-label{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px;font-size:.58rem}
+.obsidian .portrait-shell{padding:0;border-radius:12px 110px 12px 12px;border-color:#b1adff88;background:#15172d;box-shadow:0 0 80px #706bff30,0 30px 100px #0006}
+.obsidian .portrait-shell img{border-radius:inherit;aspect-ratio:3/4;filter:saturate(.92);object-position:center 28%}
+.obsidian .portrait-shell::before{display:none}
+.obsidian .portrait-shell::after{border-radius:inherit}
+.obsidian .portrait-meta{grid-template-columns:1fr 1fr;gap:8px}
+.obsidian .portrait-meta>div{padding:10px;border-radius:6px;background:#10152bba}
+.obsidian .portrait-meta>div:last-child{grid-column:1/-1}
+.scroll-cue{max-width:var(--max);margin:0 auto;padding:0 clamp(22px,5vw,78px) 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.scroll-cue a{text-decoration:none;color:var(--accent)}
+.scroll-cue a span{display:inline-block;margin-left:12px}
+.obsidian .metrics{padding:0 clamp(22px,5vw,78px) 60px;gap:0}
+.obsidian .metrics article{border-radius:0;border-width:1px 1px 1px 0;background:#11162bba;padding:22px}
+.obsidian .metrics article:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px}
+.obsidian .metrics article:last-child{border-radius:0 10px 10px 0}
+.obsidian .metrics strong{font-size:clamp(1.5rem,3vw,2.7rem);color:var(--accent)}
+.obsidian .section{position:relative;padding:clamp(78px,10vw,150px) clamp(22px,5vw,78px);border-top:1px solid var(--line);scroll-margin-top:35px}
+.obsidian .section-heading{max-width:1050px;margin-bottom:50px}
+.obsidian h2{font-size:clamp(2.5rem,5.9vw,6.3rem);line-height:.99;letter-spacing:-.07em}
+.obsidian .section-heading .eyebrow{font-family:ui-monospace,monospace;letter-spacing:.19em}
+.obsidian .section-heading .eyebrow::before{width:42px}
+.obsidian #about{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(30px,7vw,110px)}
+.obsidian .about-copy{border-left:1px solid var(--line);padding:16px 0 0 30px;align-self:center}
+.obsidian .timeline{gap:0;border-left:1px solid var(--line);margin-left:8px}
+.obsidian .timeline-item{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:30px 30px 30px 40px;background:transparent;grid-template-columns:minmax(115px,190px) minmax(0,1fr)}
+.obsidian .timeline-item::after{content:"";position:absolute;left:-5px;top:39px;width:9px;height:9px;background:var(--accent);border-radius:50%;box-shadow:0 0 18px var(--accent)}
+.obsidian .experience-featured{background:linear-gradient(110deg,#212749b3,transparent);border-radius:0 20px 0 0}
+.obsidian .investigation-grid,.obsidian .skill-grid,.obsidian .project-grid{gap:14px}
+.obsidian :is(.investigation-card,.skill-card,.project-card,.education-card,.mini-card){min-width:0;border-radius:12px;background:linear-gradient(145deg,#1a203bd9,#0b1021e8);border:1px solid var(--line);padding:clamp(22px,3vw,36px);box-shadow:0 15px 45px #0002;overflow:hidden}
+.obsidian #investigations .investigation-card:first-child{background:radial-gradient(ellipse at 100% 0,#4a48a260,transparent 65%),#13182d}
+.obsidian #achievements .investigation-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.obsidian #achievements .investigation-card{grid-column:span 2;min-height:235px}
+.obsidian #achievements .investigation-card:nth-child(1),.obsidian #achievements .investigation-card:nth-child(2){grid-column:span 3;background:radial-gradient(ellipse at top right,#414e9860,transparent 70%),#10162b}
+.obsidian #achievements .investigation-card:last-child{grid-column:span 6;min-height:0}
+.obsidian .skill-card .card-number{font-size:2.8rem;color:var(--accent);line-height:1;margin-bottom:25px}
+.obsidian .skill-card::after{width:150px;height:150px;border:1px solid var(--line);background:transparent;box-shadow:0 0 0 20px #8595ff0b,0 0 0 40px #8595ff08}
+.obsidian .project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.obsidian .project-card.featured{grid-column:span 2;min-height:370px;background:radial-gradient(ellipse at top right,#4b47a77a,transparent 65%),linear-gradient(145deg,#1b2448,#0d1227)}
+.obsidian .project-card:nth-child(4){grid-column:span 2}
+.obsidian .project-card h3{font-size:clamp(1.5rem,3vw,2.7rem)}
+.obsidian .tag-row span,.obsidian .project-footer span{border-radius:5px;background:#a5b2ff10;border-color:var(--line);color:#d4dcff}
+.obsidian .lab-terminal{border-radius:10px;background:#080b18;box-shadow:0 0 60px #535fff20}
+.obsidian .terminal-bar{background:#151b32}
+.obsidian .journey-step{background:transparent;border-radius:0;border-top:1px solid var(--line)}
+.obsidian .contact-section{min-height:480px;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#4b3e943d,transparent 70%)}
+.obsidian .contact-section h2{max-width:980px}
+.obsidian .site-footer{padding-inline:clamp(22px,5vw,78px)}
+.signal-console{display:grid;grid-template-columns:minmax(135px,.55fr) minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;min-height:360px;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,40px);background:radial-gradient(ellipse at 40% 50%,#39367b55,transparent 65%),#101428;--signal:#8de5ff}
+.signal-console[data-mode="email"]{--signal:#c3a1ff}.signal-console[data-mode="endpoint"]{--signal:#91f5ce}.signal-console[data-mode="automation"]{--signal:#ffd29d}
+.signal-controls{display:grid;gap:10px}
+.signal-choice{min-height:48px;padding:12px;text-align:left;background:#151a30;color:var(--muted);border:1px solid var(--line);border-radius:6px;font:600 .8rem Inter,system-ui,sans-serif;cursor:pointer}
+.signal-choice[aria-pressed="true"]{border-color:var(--signal);color:var(--text);box-shadow:inset 3px 0 var(--signal)}
+.signal-visual{position:relative;isolation:isolate;aspect-ratio:1;max-width:320px;width:100%;justify-self:center;display:grid;place-items:center}
+.signal-ring{position:absolute;inset:8%;border:1px solid var(--signal);border-radius:50%;opacity:.45;transform:rotateX(55deg) rotate(-20deg);animation:signal-orbit 12s linear infinite}
+.signal-ring:nth-child(2){inset:17%;animation-duration:17s;animation-direction:reverse}
+.signal-ring:nth-child(3){inset:0;animation-duration:22s}
+@keyframes signal-orbit{to{transform:rotateX(55deg) rotate(340deg)}}
+.signal-core{width:35%;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--signal);border-radius:50%;background:radial-gradient(circle,#292b4e,#101428);box-shadow:0 0 48px var(--signal);font:700 2rem "Space Grotesk",sans-serif;color:var(--signal)}
+.signal-visual i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 15px var(--signal);top:17%;left:33%}
+.signal-visual i:nth-of-type(2){top:70%;left:12%}.signal-visual i:nth-of-type(3){top:75%;left:72%}.signal-visual i:nth-of-type(4){top:22%;left:82%}
+.signal-readout{min-width:0}.signal-readout h3{font-size:clamp(1.7rem,3vw,2.8rem);line-height:1.1;margin:12px 0}.signal-readout p{color:var(--muted)}.signal-readout a{color:var(--accent)}
+.signal-pipeline{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.signal-pipeline span{border:1px solid var(--signal);border-radius:4px;padding:6px;color:var(--text);letter-spacing:.04em}
+html.light body.obsidian{background:#f2f2fa}.light .obsidian-atmosphere{background:linear-gradient(135deg,#e6e9ff,#f5f5fa 45%,#e8dffb)}.light .obsidian-atmosphere i{opacity:.2}
+html.light .obsidian .site-header{background:#f7f7f9e8}
+html.light .obsidian .hero h1 span{color:#394b91;-webkit-text-stroke:0}
+html.light .obsidian :is(.investigation-card,.skill-card,.project-card,.education-card,.mini-card,.metrics article,.portrait-meta>div,.signal-console,.signal-choice,.btn.secondary){background:#f9f9fddc;color:var(--text)}
+html.light .obsidian #achievements .investigation-card,html.light .obsidian #investigations .investigation-card:first-child,html.light .obsidian .project-card.featured{background:#f9f9fd}
+html.light .obsidian .tag-row span,html.light .obsidian .project-footer span{color:#304887}
+html.light .obsidian .experience-featured{background:#e4e7fb80}
+html.light .signal-console{--signal:#4057d6}.light .signal-core{color:#fff;background:#4057d6}.light .obsidian-orb{opacity:.24}
+html.light .signal-choice[aria-pressed="true"]{border-color:#4057d6;box-shadow:inset 3px 0 #4057d6}
+@media(max-width:1350px){.obsidian .site-header .nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px;flex-direction:column;background:var(--panel-strong);border:1px solid var(--line);border-radius:12px;max-height:70vh;overflow:auto}.obsidian .site-header .nav-links.open{display:flex}.obsidian .menu-toggle{display:block;justify-self:center;background:transparent;color:var(--muted);border:0}}
+@media(max-width:960px){.obsidian .hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:35px}.obsidian .hero-visual{justify-self:start;max-width:350px}.obsidian .hero h1{font-size:clamp(3rem,10vw,7rem)}.obsidian #about{grid-template-columns:1fr}.obsidian .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.obsidian .metrics article{border:1px solid var(--line);border-radius:0!important}.obsidian #achievements .investigation-card{grid-column:span 3}.obsidian #achievements .investigation-card:last-child{grid-column:span 3}.obsidian .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.obsidian .project-card:nth-child(4){grid-column:auto}.signal-console{grid-template-columns:1fr 1fr}.signal-controls{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:680px){.obsidian .site-header{width:calc(100% - 16px);padding:7px;gap:5px;top:6px;margin-top:6px}.obsidian .header-actions{gap:3px}.obsidian .nav-cta{font-size:.65rem;padding:7px}.motion-toggle{font-size:.62rem;padding:5px;min-height:44px}.obsidian .brand{width:34px;height:34px}.obsidian .menu-toggle{font-size:.75rem}.obsidian .hero h1{font-size:clamp(2.5rem,12vw,5.4rem);letter-spacing:-.07em}.obsidian .hero{padding-top:60px}.obsidian .hero-visual{max-width:280px;justify-self:center}.obsidian .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.obsidian .metrics article{padding:14px}.obsidian .metrics article:last-child{grid-column:1/-1}.obsidian .about-copy{padding-left:18px}.obsidian .timeline-item{grid-template-columns:1fr;padding:22px 16px 22px 22px;gap:12px}.obsidian .timeline-item::after{top:28px}.obsidian #achievements .investigation-grid,.obsidian .project-grid{grid-template-columns:1fr}.obsidian #achievements .investigation-card,.obsidian #achievements .investigation-card:last-child,.obsidian .project-card.featured{grid-column:auto;min-height:0}.signal-console{grid-template-columns:1fr;gap:20px}.signal-controls{grid-template-columns:1fr 1fr}.signal-visual{max-width:220px}.obsidian-atmosphere i{filter:blur(32px)}.scroll-cue>span{display:none}}
+html.motion-paused .obsidian *,html.motion-paused .obsidian *::before,html.motion-paused .obsidian *::after{animation-play-state:paused!important;transition:none!important}
+html.motion-paused .obsidian .reveal{opacity:1!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.obsidian .reveal{opacity:1!important;transform:none!important}.obsidian-atmosphere i,.orb-halo,.signal-ring{animation:none!important}}

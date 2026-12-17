@@ -12,7 +12,7 @@
   <meta name="author" content="Radman Tahsildoust" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://radmantah.com/" />
-  <meta name="theme-color" content="#071018" />
+  <meta name="theme-color" content="#050610" />
   <meta property="og:title" content="Radman Tahsildoust | Security Analyst" />
   <meta property="og:description" content="Security Analyst portfolio featuring hands-on SOC investigations, Microsoft Defender XDR, Red Canary, Entra ID, KQL, cloud, Linux, and technical projects." />
   <meta property="og:url" content="https://radmantah.com/" />
@@ -30,7 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=7.0" />
+  <link rel="stylesheet" href="styles.css?v=8.0" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,18 +48,19 @@
   }
   </script>
 </head>
-<body>
+<body class="obsidian">
   <div class="cyber-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#top">Skip to main content</a>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="obsidian-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div>
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Home">RT</a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
     <nav class="nav-links" id="primary-navigation" aria-label="Primary navigation">
       <a href="#about">About</a>
-      <a href="#experience">Experience</a>
+      <a href="#experience">Experience</a><a href="#signal-lab">Signal Lab</a>
       <a href="#investigations">Investigations</a>
       <a href="#achievements">Achievements</a>
       <a href="#skills">Skills</a>
@@ -67,13 +68,13 @@
       <a href="#lab">Cyber Lab</a>
       <a href="#journey">Journey</a><a href="#education">Education</a>
     </nav>
-    <div class="header-actions"><button class="theme-toggle" type="button" aria-label="Toggle theme">◐</button><button class="nav-cta recruiter-open" type="button">Recruiter mode</button></div>
+    <div class="header-actions"><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause visual motion">Pause FX</button><button class="theme-toggle" type="button" aria-label="Toggle theme">◐</button><button class="nav-cta recruiter-open" type="button">Recruiter mode</button></div>
   </header>
 
   <main id="top" tabindex="-1">
     <section class="hero">
-      <canvas class="cyber-network" aria-hidden="true"></canvas>
-      <div class="hero-copy reveal">
+      <div class="hero-stage" aria-hidden="true"><canvas class="obsidian-orb"></canvas><div class="orb-halo"></div></div>
+      <div class="hero-copy reveal"><p class="edition-label">RT / DIGITAL PORTFOLIO / 08</p>
         <div class="status-pill"><span></span> Open to full-time cybersecurity roles</div>
         <p class="eyebrow">Security Operations · Incident Response · Identity Security</p>
         <h1>Radman<br><span>Tahsildoust</span></h1>
@@ -91,7 +92,7 @@
         </div>
       </div>
 
-      <div class="hero-visual reveal">
+      <div class="hero-visual reveal"><div class="portrait-label"><span>01 / PROFILE</span><span>SECURITY OPERATIONS</span></div>
         <div class="portrait-shell">
           <div class="portrait-glow"></div>
           <img src="assets/headshot.jpeg" alt="Professional headshot of Radman Tahsildoust" fetchpriority="high" decoding="async" />
@@ -104,6 +105,7 @@
       </div>
     </section>
 
+    <div class="scroll-cue"><a href="#about">Explore the work <span aria-hidden="true">↓</span></a><span>SCROLL / 01–09</span></div>
     <section class="metrics reveal">
       <article><strong>SOC</strong><span>Security operations focus</span></article>
       <article><strong>6</strong><span>Professional achievement areas</span></article>
@@ -127,6 +129,19 @@
       </div>
     </section>
 
+    <section id="signal-lab" class="section signal-lab">
+      <div class="section-heading reveal"><p class="eyebrow">Interactive / 01</p><h2>Follow the signal.</h2><p class="section-intro">Explore four defensive security workflows. All visual signals are illustrative, not live monitoring or company data.</p></div>
+      <div class="signal-console reveal">
+        <div class="signal-controls" role="group" aria-label="Choose a defensive workflow">
+          <button type="button" class="signal-choice" data-signal="identity" aria-pressed="true">01 / Identity</button>
+          <button type="button" class="signal-choice" data-signal="email" aria-pressed="false">02 / Email</button>
+          <button type="button" class="signal-choice" data-signal="endpoint" aria-pressed="false">03 / Endpoint</button>
+          <button type="button" class="signal-choice" data-signal="automation" aria-pressed="false">04 / Automation</button>
+        </div>
+        <div class="signal-visual" aria-hidden="true"><div class="signal-ring"></div><div class="signal-ring"></div><div class="signal-ring"></div><div class="signal-core"><span>RT</span></div><i></i><i></i><i></i><i></i></div>
+        <div class="signal-readout" aria-live="polite"><p class="eyebrow">SIMULATED WORKFLOW</p><h3 id="signal-title">Identity security</h3><p id="signal-description">Correlate sign-in context, MFA and device signals to distinguish legitimate activity from suspicious access.</p><div class="signal-pipeline"><span id="signal-step-a">SIGN-IN</span><span id="signal-step-b">VALIDATE</span><span id="signal-step-c">RESPOND</span></div><a href="#investigations">Explore investigation cases →</a></div>
+      </div>
+    </section>
     <section id="experience" class="section">
       <div class="section-heading reveal">
         <p class="eyebrow">Professional Experience</p>
@@ -454,6 +469,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=7.0"></script>
+  <script src="script.js?v=8.0"></script>
 </body>
 </html>
