@@ -497,3 +497,59 @@ html.light .signal-choice[aria-pressed="true"]{border-color:#4057d6;box-shadow:i
 html.motion-paused .obsidian *,html.motion-paused .obsidian *::before,html.motion-paused .obsidian *::after{animation-play-state:paused!important;transition:none!important}
 html.motion-paused .obsidian .reveal{opacity:1!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.obsidian .reveal{opacity:1!important;transform:none!important}.obsidian-atmosphere i,.orb-halo,.signal-ring{animation:none!important}}
+
+/* V8.1: explicit responsive grid placement, readable reflow and safe touch controls. */
+.obsidian main,.obsidian .section,.obsidian .section-heading,.obsidian .signal-console{min-width:0;max-width:100%}
+.obsidian main>.section{max-width:var(--max)}
+.obsidian :is(.investigation-grid,.skill-grid,.project-grid,.education-grid,.lab-layout,.lab-cards,.journey-track,.metrics,.timeline,.modal-grid,.signal-console)>*{min-width:0;max-width:100%}
+.obsidian :is(h1,h2,h3,h4,p,li,.tag-row span,.project-footer span,.timeline-year,.case-domain,.terminal-body,.recruiter-summary,.project-top,.portrait-meta strong){overflow-wrap:anywhere;word-break:normal}
+.obsidian .tag-row span,.obsidian .project-footer span{max-width:100%}
+.obsidian .project-top,.obsidian .investigation-header{flex-wrap:wrap}
+.obsidian .terminal-body{white-space:normal;overflow-wrap:anywhere}
+.obsidian .skill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.obsidian .education-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.obsidian .lab-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.obsidian .contact-section{grid-template-columns:minmax(0,1fr);place-items:center}
+.obsidian .contact-section>*{max-width:100%}
+.obsidian .hero h1{font-size:clamp(3rem,7.4vw,8.4rem)}
+.obsidian .modal-card,.obsidian .recruiter-panel{overflow-wrap:anywhere}
+.obsidian .nav-links a{min-height:28px}
+@media(max-width:1100px){
+ .obsidian #achievements .investigation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .obsidian #achievements .investigation-grid>.investigation-card:nth-child(n){grid-column:span 1;min-height:0}
+ .obsidian .journey-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .obsidian .journey-track::before{display:none}
+}
+@media(max-width:960px){
+ .obsidian .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .obsidian .lab-layout{grid-template-columns:minmax(0,1fr)}
+ .obsidian .hero h1{font-size:clamp(2.6rem,10vw,7rem)}
+ .obsidian .site-header .nav-links a{min-height:44px;display:flex;align-items:center}
+}
+@media(max-width:820px){
+ .obsidian #investigations .investigation-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:680px){
+ .obsidian #achievements .investigation-grid{grid-template-columns:minmax(0,1fr)}
+ .obsidian #achievements .investigation-grid>.investigation-card:nth-child(n){grid-column:1/-1;min-height:0}
+ .obsidian .project-grid,.obsidian .skill-grid,.obsidian .education-grid,.obsidian .journey-track,.obsidian .modal-grid{grid-template-columns:minmax(0,1fr)}
+ .obsidian .project-grid>.project-card:nth-child(n){grid-column:1/-1;min-height:0}
+ .obsidian .hero h1{font-size:clamp(2.1rem,11.5vw,5rem);overflow-wrap:anywhere}
+ .obsidian h2{font-size:clamp(2rem,8.2vw,3.5rem)}
+ .obsidian :is(.investigation-card,.skill-card,.project-card,.education-card,.mini-card){padding:20px}
+ .obsidian .site-header{grid-template-columns:auto minmax(0,1fr) auto;gap:4px}
+ .obsidian .header-actions{min-width:0;gap:3px;flex-wrap:wrap;justify-content:flex-end}
+ .obsidian .menu-toggle{min-width:44px;padding:4px}
+ .obsidian .nav-cta{min-height:44px;white-space:normal}
+ .obsidian .signal-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .obsidian .signal-choice{overflow-wrap:anywhere}
+ .obsidian .recruiter-panel{width:min(460px,100%);padding-inline:20px}
+ .obsidian .recruiter-summary{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+ .obsidian .hero-actions .btn{max-width:100%;text-align:center}
+}
+@media(max-width:370px){
+ .obsidian .site-header{grid-template-columns:auto 1fr;align-items:center}
+ .obsidian .header-actions{grid-column:1/-1;justify-content:space-between}
+ .obsidian .site-header .nav-links{top:100%}
+ .obsidian .hero h1{font-size:clamp(2rem,11vw,3rem)}
+}
