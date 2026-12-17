@@ -164,7 +164,7 @@ try {
   savedTheme = localStorage.getItem("portfolio-theme");
 } catch (_) {}
 
-if (savedTheme === "light" || (!savedTheme && window.matchMedia("(prefers-color-scheme: light)").matches)) document.documentElement.classList.add("light");
+if (savedTheme === "light") document.documentElement.classList.add("light");
 
 function syncThemeButton() {
   if (!themeButton) return;
@@ -264,4 +264,60 @@ document.querySelectorAll(".investigation-toggle").forEach(button => {
   if("ResizeObserver" in window)new ResizeObserver(resize).observe(canvas);else addEventListener("resize",resize);
   if("IntersectionObserver" in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();}).observe(canvas);
   document.addEventListener("visibilitychange",sync);reduced.addEventListener?.("change",()=>{resize();sync();});resize();sync();
+})();
+
+/* Obsidian: local, bounded canvas rendering and illustrative workflow explorer. */
+(() => {
+  const root=document.documentElement, reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  const motion=document.querySelector(".motion-toggle"), canvas=document.querySelector(".obsidian-orb");
+  let paused=reduce.matches;
+  try{paused=paused||localStorage.getItem("obsidian-motion")==="paused";}catch(_){}
+  const ctx=canvas?.getContext("2d");
+  let w=0,h=0,raf=0,visible=true,t=0,last=0,px=0,py=0,tx=0,ty=0;
+  function draw(){
+    if(!ctx||!w||!h)return;
+    ctx.clearRect(0,0,w,h);
+    const cx=w*(w<700?.63:.70)+px*24,cy=h*.43+py*16,r=Math.min(w*.34,h*.44);
+    const hue=235+Math.sin(t*.21)*34;
+    const glow=ctx.createRadialGradient(cx,cy,r*.15,cx,cy,r*1.65);
+    glow.addColorStop(0,"hsla("+hue+",85%,60%,.16)");glow.addColorStop(.55,"hsla("+hue+",95%,65%,.10)");glow.addColorStop(1,"transparent");
+    ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation="lighter";
+    for(let j=0;j<15;j++){
+      ctx.beginPath();
+      const a=j/15*Math.PI*2+t*.10;
+      for(let i=0;i<=128;i++){
+        const u=i/128*Math.PI*2;
+        const wave=1+.11*Math.sin(3*u+t*.38+j*.35)+.06*Math.cos(5*u-t*.26);
+        const x=Math.cos(u)*r*wave,y=Math.sin(u)*r*(.34+.55*Math.abs(Math.sin(a)))*wave;
+        const angle=a*.55+t*.06;
+        const X=cx+x*Math.cos(angle)-y*Math.sin(angle),Y=cy+x*Math.sin(angle)+y*Math.cos(angle);
+        if(i===0)ctx.moveTo(X,Y);else ctx.lineTo(X,Y);
+      }
+      ctx.strokeStyle="hsla("+(hue+j*4)+",91%,73%,"+(j%4===0?.38:.13)+")";ctx.lineWidth=j%4===0?1.4:.75;ctx.stroke();
+    }
+    for(let j=0;j<8;j++){
+      ctx.beginPath();const band=j/8;
+      for(let i=0;i<=90;i++){const u=i/90;const x=u*w;const y=h*(.75+band*.17)+Math.sin(u*5.8+t*.25+j*.18)*h*.12+Math.cos(u*9-t*.18)*h*.045;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
+      ctx.strokeStyle="hsla("+(hue-28+j*7)+",90%,64%,.11)";ctx.lineWidth=1.1;ctx.stroke();
+    }
+    ctx.globalCompositeOperation="source-over";
+  }
+  function frame(now){raf=0;if(paused||!visible||document.hidden||reduce.matches)return;t+=Math.min(.05,(now-last)/1000);last=now;px+=(tx-px)*.045;py+=(ty-py)*.045;draw();raf=requestAnimationFrame(frame);}
+  function sync(){if(!paused&&visible&&!document.hidden&&!reduce.matches&&ctx){if(!raf){last=performance.now();raf=requestAnimationFrame(frame);}}else if(raf){cancelAnimationFrame(raf);raf=0;} }
+  function resize(){if(!canvas||!ctx)return;const b=canvas.getBoundingClientRect();w=b.width;h=b.height;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw();}
+  function apply(){root.classList.toggle("motion-paused",paused||reduce.matches);motion?.setAttribute("aria-pressed",String(paused||reduce.matches));if(motion){motion.textContent=paused||reduce.matches?"Play FX":"Pause FX";motion.setAttribute("aria-label",paused||reduce.matches?"Resume visual motion":"Pause visual motion");motion.disabled=reduce.matches;}sync();}
+  motion?.addEventListener("click",()=>{paused=!paused;try{localStorage.setItem("obsidian-motion",paused?"paused":"playing");}catch(_){}apply();});
+  reduce.addEventListener?.("change",apply);
+  document.addEventListener("visibilitychange",sync);
+  if(canvas){const hero=canvas.closest(".hero");hero?.addEventListener("pointermove",e=>{const b=hero.getBoundingClientRect();tx=(e.clientX-b.left)/b.width*2-1;ty=(e.clientY-b.top)/b.height*2-1;},{passive:true});hero?.addEventListener("pointerleave",()=>{tx=ty=0;});if("ResizeObserver" in window)new ResizeObserver(resize).observe(canvas);else addEventListener("resize",resize);if("IntersectionObserver" in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;sync();}).observe(canvas);resize();}
+  apply();
+  const workflows={
+    identity:["Identity security","Correlate sign-in context, MFA and device signals to distinguish legitimate activity from suspicious access.","SIGN-IN","VALIDATE","RESPOND"],
+    email:["Email security","Examine message delivery, user interaction and related identity activity before scoping containment.","DELIVERY","CORRELATE","CONTAIN"],
+    endpoint:["Endpoint response","Review process lineage and endpoint telemetry, identify suspicious artifacts and verify remediation.","DETECTION","INVESTIGATE","VERIFY"],
+    automation:["Security automation","Design safe response workflows with explicit allowlists, dry runs, approval gates and tests.","DETECT","REVIEW","APPROVE"]
+  };
+  const choices=[...document.querySelectorAll(".signal-choice")], consoleEl=document.querySelector(".signal-console");
+  choices.forEach(button=>button.addEventListener("click",()=>{const key=button.dataset.signal,data=workflows[key];if(!data||!consoleEl)return;consoleEl.dataset.mode=key;choices.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));["signal-title","signal-description","signal-step-a","signal-step-b","signal-step-c"].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=data[i];});}));
 })();
