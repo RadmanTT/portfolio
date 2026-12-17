@@ -21,7 +21,7 @@ if (menuButton && nav) {
 }
 
 const revealElements = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -32,6 +32,7 @@ if ("IntersectionObserver" in window) {
   }, { threshold: 0.12 });
 
   revealElements.forEach(el => observer.observe(el));
+  document.documentElement.classList.add("js-reveal");
 } else {
   revealElements.forEach(el => el.classList.add("visible"));
 }
@@ -92,7 +93,8 @@ let recruiterOpener = null;
 
 function syncBodyScroll() {
   const overlayOpen = modal?.classList.contains("open") || recruiterPanel?.classList.contains("open");
-  document.body.style.overflow = overlayOpen ? "hidden" : "";
+  document.body.classList.toggle("overlay-open", Boolean(overlayOpen));
+  document.querySelectorAll("header, main, footer, .skip-link").forEach(el => { el.inert = Boolean(overlayOpen); });
 }
 
 document.querySelectorAll(".project-open").forEach(button => {
@@ -162,7 +164,7 @@ try {
   savedTheme = localStorage.getItem("portfolio-theme");
 } catch (_) {}
 
-if (savedTheme === "light") document.documentElement.classList.add("light");
+if (savedTheme === "light" || (!savedTheme && window.matchMedia("(prefers-color-scheme: light)").matches)) document.documentElement.classList.add("light");
 
 function syncThemeButton() {
   if (!themeButton) return;
@@ -181,9 +183,18 @@ themeButton?.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", event => {
+  const activeDialog = modal?.classList.contains("open") ? modal : recruiterPanel?.classList.contains("open") ? recruiterPanel : null;
+  if (event.key === "Tab" && activeDialog) {
+    const items = [...activeDialog.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]')].filter(el => el.getClientRects().length);
+    const first = items[0], last = items[items.length - 1];
+    if (first && last && (event.shiftKey ? document.activeElement === first || !activeDialog.contains(document.activeElement) : document.activeElement === last || !activeDialog.contains(document.activeElement))) {
+      event.preventDefault(); (event.shiftKey ? last : first).focus();
+    }
+  }
   if (event.key !== "Escape") return;
   if (modal?.classList.contains("open")) closeModal();
   else if (recruiterPanel?.classList.contains("open")) closePanel();
+  else if (nav?.classList.contains("open")) { nav.classList.remove("open"); menuButton?.setAttribute("aria-expanded", "false"); menuButton?.setAttribute("aria-label", "Open menu"); menuButton?.focus(); }
 });
 
 document.querySelectorAll(".investigation-toggle").forEach(button => {
