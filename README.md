@@ -7,6 +7,7 @@ I work in security operations, investigating phishing, suspicious sign-ins, and 
 ## What's on the site
 
 - **Investigations:** four anonymized case studies covering phishing, suspicious sign-ins, unwanted software, and credential-access alerts
+- **Achievements:** generalized security engineering, identity governance, data protection, patch management, incident response, and security architecture contributions; no internal metrics or employer-specific configurations
 - **Experience:** my security operations internship and healthcare background
 - **Projects:** cloud infrastructure, Python data analysis, database design, and a SIEM platform evaluation
 - **Cyber Lab:** Hack The Box, Linux, and PowerShell practice
@@ -31,6 +32,12 @@ python -m http.server 8000
 ```
 
 Then open `http://localhost:8000`.
+
+## Quality checks
+
+Run `python3 tests/check_site.py`, `node --check script.js` and `node --check analytics.js` locally. GitHub Actions runs these checks on pushes and pull requests. They cover local resources, fragment links, ARIA references, image alt attributes, basic CSP rules and JavaScript syntax; they are not a substitute for browser or accessibility testing.
+
+The site includes a keyboard skip link, dialog focus management, system theme preference, reduced-motion support and a privacy notice. GitHub Pages does not provide configurable response headers through this repository; the HTML CSP cannot enforce frame-ancestors. Header-based clickjacking protection would require a suitable hosting or proxy configuration.
 
 ## Contact
 

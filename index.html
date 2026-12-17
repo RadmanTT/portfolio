@@ -22,6 +22,7 @@
   <meta name="twitter:title" content="Radman Tahsildoust | Security Analyst" />
   <meta name="twitter:description" content="Hands-on SOC investigations, identity security, endpoint response, cloud, Linux, and security projects." />
   <meta name="twitter:image" content="https://radmantah.com/assets/headshot.jpeg" />
+  <meta property="og:image:alt" content="Professional headshot of Radman Tahsildoust" />
   <meta property="og:type" content="website" />
   <title>Radman Tahsildoust | Security Analyst</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=6.2" />
+  <link rel="stylesheet" href="styles.css?v=7.0" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,8 +49,10 @@
   </script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <div class="cyber-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#top">Skip to main content</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Home">RT</a>
@@ -58,6 +61,7 @@
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#investigations">Investigations</a>
+      <a href="#achievements">Achievements</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#lab">Cyber Lab</a>
@@ -66,14 +70,15 @@
     <div class="header-actions"><button class="theme-toggle" type="button" aria-label="Toggle theme">◐</button><button class="nav-cta recruiter-open" type="button">Recruiter mode</button></div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <section class="hero">
+      <canvas class="cyber-network" aria-hidden="true"></canvas>
       <div class="hero-copy reveal">
         <div class="status-pill"><span></span> Open to full-time cybersecurity roles</div>
         <p class="eyebrow">Security Operations · Incident Response · Identity Security</p>
         <h1>Radman<br><span>Tahsildoust</span></h1>
         <p class="hero-lead">
-          Security Analyst with hands-on SOC experience investigating phishing, suspicious sign-ins, endpoint detections, and identity threats using Microsoft Defender XDR, Red Canary, and Entra ID.
+          Security Analyst Intern investigating phishing, suspicious sign-ins, endpoint detections, and identity threats. I use Microsoft Defender XDR, Red Canary, Entra ID, and KQL to turn security telemetry into evidence-based response decisions.
         </p>
         <div class="hero-actions">
           <a class="btn primary" href="#experience">View security experience</a>
@@ -89,7 +94,7 @@
       <div class="hero-visual reveal">
         <div class="portrait-shell">
           <div class="portrait-glow"></div>
-          <img src="assets/headshot.jpeg" alt="Professional headshot of Radman Tahsildoust" />
+          <img src="assets/headshot.jpeg" alt="Professional headshot of Radman Tahsildoust" fetchpriority="high" decoding="async" />
         </div>
         <div class="portrait-meta">
           <div><small>Based in</small><strong>Texas</strong></div>
@@ -101,9 +106,9 @@
 
     <section class="metrics reveal">
       <article><strong>SOC</strong><span>Security operations focus</span></article>
-      <article><strong>4</strong><span>Core portfolio projects</span></article>
-      <article><strong>10+</strong><span>Security & cloud tools</span></article>
-      <article><strong>1</strong><span>Security operations internship</span></article>
+      <article><strong>6</strong><span>Professional achievement areas</span></article>
+      <article><strong>4</strong><span>Anonymized SOC case studies</span></article>
+      <article><strong>KQL</strong><span>Telemetry and threat investigation</span></article>
       <article><strong>2027</strong><span>Expected M.S. graduation</span></article>
     </section>
 
@@ -131,9 +136,9 @@
         <article class="timeline-item experience-featured reveal">
           <div class="timeline-year">May 2026—Present</div>
           <div>
-            <p class="role-kicker">Libra Solutions Group</p>
+            <p class="role-kicker">Enterprise Security Operations</p>
             <h3>Security Analyst Intern</h3>
-            <p class="experience-overview">Support Security Operations Center activities by investigating security alerts, analyzing endpoint and identity telemetry, and assisting with incident response across multiple client environments.</p>
+            <p class="experience-overview">Support Security Operations Center activities by investigating security alerts, analyzing endpoint and identity telemetry, and assisting with incident response in enterprise environments.</p>
             <ul class="responsibility-list">
               <li>Investigate phishing, endpoint, and identity-related security alerts.</li>
               <li>Analyze Microsoft Entra ID authentication logs to validate suspicious sign-ins and identity-based threats.</li>
@@ -178,7 +183,7 @@
     <p class="eyebrow">SECURITY OPERATIONS EXPERIENCE</p>
     <h2>Real-World SOC Investigations</h2>
     <p class="section-intro">
-        These case studies are based on real security investigations completed during my Security Operations Center internship. They demonstrate my approach to incident triage, threat analysis, investigation, containment, and remediation using Microsoft Defender XDR, Red Canary, and Microsoft Entra ID. Client-specific information has been removed or anonymized.
+        These generalized case studies illustrate my approach to SOC triage, investigation, containment, and remediation. They omit organization and client identifiers, internal evidence, and operational metrics.
     </p>
 </div>
       <div class="investigation-grid">
@@ -233,6 +238,22 @@
             <div><h4>Skills demonstrated</h4><p>Alert triage, contextual analysis, false-positive determination, documentation, escalation judgment.</p></div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section id="achievements" class="section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Professional achievements</p>
+        <h2>Security operations, engineering and governance.</h2>
+        <p class="section-intro">Selected contributions described at a capability level. Internal data, employer-specific configurations and confidential project details are intentionally excluded.</p>
+      </div>
+      <div class="investigation-grid">
+        <article class="investigation-card reveal"><h3>Identity security &amp; access governance</h3><p>Reviewed Conditional Access policies, evaluated exclusions and unresolved references, and supported authentication troubleshooting and policy validation.</p><div class="tag-row"><span>Entra ID</span><span>Conditional Access</span><span>MFA</span></div></article>
+        <article class="investigation-card reveal"><h3>Security automation &amp; engineering</h3><p>Inventoried existing response workflows and mapped migration opportunities to Microsoft Defender XDR. Developed and reviewed development-stage Python automation with dry-run safeguards, approval gates and mock testing.</p><div class="tag-row"><span>Python</span><span>Defender XDR</span><span>Safe automation</span></div></article>
+        <article class="investigation-card reveal"><h3>Data protection &amp; security governance</h3><p>Reviewed DLP simulation results across collaboration and endpoint workloads, supported audit evidence review, and designed an exception tracking workflow for approvals, ownership and expiration management.</p><div class="tag-row"><span>DLP</span><span>GRC</span><span>Jira</span></div></article>
+        <article class="investigation-card reveal"><h3>Vulnerability &amp; endpoint management</h3><p>Supported patching pilots, investigated deployment failures, validated remediation through endpoint telemetry, and assisted with device compliance and enterprise access troubleshooting.</p><div class="tag-row"><span>Patch management</span><span>Intune</span><span>Endpoint telemetry</span></div></article>
+        <article class="investigation-card reveal"><h3>Threat investigation &amp; incident response</h3><p>Investigated email threats, anomalous authentication, application permissions and endpoint detections. Correlated telemetry with KQL and documented evidence, containment and closure decisions.</p><div class="tag-row"><span>KQL</span><span>Threat hunting</span><span>RCA</span></div></article>
+        <article class="investigation-card reveal"><h3>Security architecture evaluation</h3><p>Compared SIEM and MDR capabilities, centralized logging approaches, scalability and operational fit to support security platform planning.</p><div class="tag-row"><span>SIEM</span><span>MDR</span><span>Security architecture</span></div></article>
       </div>
     </section>
 
@@ -427,11 +448,12 @@
       <a href="assets/Radman-Tahsildoust-Resume.pdf" download>Résumé</a>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year"></span> Radman Tahsildoust</span>
+      <span>© <span id="year">2026</span> Radman Tahsildoust</span>
+      <a href="privacy.html">Privacy</a>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 
-  <script src="script.js?v=6.1"></script>
+  <script src="script.js?v=7.0"></script>
 </body>
 </html>
